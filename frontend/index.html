@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GIFT IP LAB | 카카오 선물하기 IP × 식품 콜라보 의사결정 플랫폼</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
+  <style>
+    body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif; background: #F8FAFC; color: #0F172A; }
+    .kakao-badge { background: #FEE500; color: #191919; }
+    .tab-btn.active { background: #191919; color: #FEE500; }
+    .card { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; box-shadow: 0 1px 3px rgba(15,23,42,0.04); }
+  </style>
+</head>
+<body class="min-h-screen">
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl kakao-badge flex items-center justify-center font-black text-lg shadow-sm">G</div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-extrabold text-lg tracking-tight text-slate-900">GIFT IP LAB</h1>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">IP × 식품 콜라보 MD 플랫폼</span>
+          </div>
+          <p class="text-xs text-slate-500">화제성 탐색 → 상품 적합성 → 구매 데이터 검증 → 파일럿 성과 추적</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <label class="text-xs font-semibold text-slate-500">선택된 IP:</label>
+        <select id="globalIpSelect" class="text-sm font-bold bg-amber-50 border border-amber-300 text-slate-900 rounded-xl px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-amber-400"></select>
+      </div>
+    </div>
+
+    <!-- Step Navigation -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-3 flex gap-2 overflow-x-auto">
+      <button onclick="switchTab(1)" id="tab-1" class="tab-btn active px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition">① 고객 수요 파악</button>
+      <button onclick="switchTab(2)" id="tab-2" class="tab-btn px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition">② 상품 적합성 분석</button>
+      <button onclick="switchTab(3)" id="tab-3" class="tab-btn px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition">③ 매출 가능성 검증</button>
+      <button onclick="switchTab(4)" id="tab-4" class="tab-btn px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition">④ 소규모 파일럿 트래커</button>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+    <!-- Global KPI Strip -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-4" id="kpiStrip"></section>
+
+    <!-- STAGE 1 -->
+    <section id="stage-1" class="space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 card p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h2 class="font-bold text-base">2030 IP 수요 종합 랭킹</h2>
+              <p class="text-xs text-slate-500">버즈(35%) + 검색량 정규화(25%) + SNS 정규화(20%) + 긍정률(20%)</p>
+            </div>
+            <select id="categoryFilter" class="text-xs border border-slate-200 rounded-lg px-2.5 py-1.5 bg-slate-50 font-medium"></select>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead>
+                <tr class="text-xs text-slate-500 border-b border-slate-200 text-left">
+                  <th class="py-2 pr-2">IP명</th>
+                  <th class="py-2 px-2">카테고리</th>
+                  <th class="py-2 px-2 text-right">30일 검색량</th>
+                  <th class="py-2 px-2 text-right">긍정률</th>
+                  <th class="py-2 pl-2 text-right">수요점수</th>
+                </tr>
+              </thead>
+              <tbody id="ipTableBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 space-y-4">
+          <div class="card p-5">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-bold text-sm" id="trendChartTitle">최근 6주 검색량 추이</h3>
+              <span id="momentumBadge" class="text-xs font-bold px-2.5 py-1 rounded-full"></span>
+            </div>
+            <div class="h-56"><canvas id="trendChart"></canvas></div>
+          </div>
+
+          <div class="card p-5 bg-amber-50/50 border-amber-200">
+            <div class="text-xs font-bold text-amber-800 mb-1">MD DEMAND INSIGHT</div>
+            <p id="mdInsightText" class="text-sm text-slate-800 leading-relaxed mb-3"></p>
+            <div id="keywordChips" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 2 -->
+    <section id="stage-2" class="hidden space-y-6">
+      <div class="flex flex-wrap gap-2" id="foodCatButtons"></div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 card p-5">
+          <h2 class="font-bold text-base mb-1">4대 식품 적합성 레이더</h2>
+          <p class="text-xs text-slate-500 mb-4">세계관 어울림(30%) · 패키지/굿즈(30%) · 선물가격대(25%) · 바이럴(15%)</p>
+          <div class="h-72"><canvas id="fitRadarChart"></canvas></div>
+        </div>
+        <div class="lg:col-span-7 space-y-4">
+          <div class="card p-6" id="fitConceptCard"></div>
+          <div class="card p-5">
+            <h3 class="font-bold text-sm mb-3">선택 IP의 4개 식품군 적합도 비교</h3>
+            <div id="fitAllCategories" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 3 -->
+    <section id="stage-3" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 card p-5">
+          <div class="flex items-center justify-between mb-2">
+            <div>
+              <h2 class="font-bold text-base">인지도(X) vs 실제 구매전환력(Y) 4사분면 맵</h2>
+              <p class="text-xs text-slate-500">기준선: 인지도 80 / 구매전환력 70 · 점을 클릭하면 해당 IP가 선택됩니다</p>
+            </div>
+          </div>
+          <div class="h-80"><canvas id="quadrantChart"></canvas></div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-4 text-xs">
+            <div class="p-2 rounded-lg bg-emerald-50 text-emerald-800 font-semibold text-center">핵심 투자 (Star)</div>
+            <div class="p-2 rounded-lg bg-blue-50 text-blue-800 font-semibold text-center">숨은 알짜 (Hidden Gem)</div>
+            <div class="p-2 rounded-lg bg-rose-50 text-rose-800 font-semibold text-center">화제성 거품 (Buzz Bubble)</div>
+            <div class="p-2 rounded-lg bg-slate-100 text-slate-700 font-semibold text-center">관망 (Watch)</div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 card p-5 space-y-4">
+          <div>
+            <span class="text-xs font-bold px-2 py-0.5 rounded bg-slate-900 text-amber-300">GMV SIMULATOR</span>
+            <h2 class="font-bold text-base mt-1" id="simTitle">예상 매출 시뮬레이터</h2>
+            <p class="text-xs text-slate-500" id="simSub"></p>
+          </div>
+
+          <div class="space-y-3 text-sm">
+            <div>
+              <div class="flex justify-between mb-1"><span class="font-medium">기획전 예상 노출수</span><strong id="impVal">400,000</strong></div>
+              <input id="impSlider" type="range" min="100000" max="1000000" step="50000" value="400000" class="w-full accent-slate-900" oninput="renderSimulator()">
+            </div>
+            <div>
+              <div class="flex justify-between mb-1"><span class="font-medium">한정판 굿즈 CTR 부스트</span><strong id="ctrBoostVal">1.10x</strong></div>
+              <input id="ctrBoostSlider" type="range" min="0.8" max="1.5" step="0.05" value="1.10" class="w-full accent-slate-900" oninput="renderSimulator()">
+            </div>
+            <div>
+              <div class="flex justify-between mb-1"><span class="font-medium">선물포장/프로모션 CVR 부스트</span><strong id="cvrBoostVal">1.05x</strong></div>
+              <input id="cvrBoostSlider" type="range" min="0.8" max="1.5" step="0.05" value="1.05" class="w-full accent-slate-900" oninput="renderSimulator()">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 pt-2">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-[11px] text-slate-500">예상 클릭</div>
+              <div id="simClicks" class="font-extrabold text-base mt-0.5">-</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-[11px] text-slate-500">예상 주문</div>
+              <div id="simOrders" class="font-extrabold text-base mt-0.5">-</div>
+            </div>
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-300">
+              <div class="text-[11px] text-amber-800 font-semibold">예상 거래액</div>
+              <div id="simGmv" class="font-black text-base text-slate-900 mt-0.5">-</div>
+            </div>
+          </div>
+
+          <div id="benchMetrics" class="grid grid-cols-2 gap-2 text-xs pt-2 border-t border-slate-100"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 4 -->
+    <section id="stage-4" class="hidden space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-2" id="pilotFilterBtns"></div>
+        <button onclick="openPilotModal()" class="px-4 py-2 rounded-xl bg-slate-900 text-amber-300 font-bold text-sm hover:bg-slate-800 transition">+ 새 파일럿 테스트 등록</button>
+      </div>
+      <div id="pilotGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+  </main>
+
+  <!-- Modal for adding a new pilot -->
+  <div id="pilotModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 shadow-xl">
+      <div class="flex justify-between items-center">
+        <h3 class="font-bold text-base">새 소규모 파일럿 테스트 등록</h3>
+        <button onclick="closePilotModal()" class="text-slate-400 hover:text-slate-700 font-bold">✕</button>
+      </div>
+      <form id="pilotForm" class="space-y-3 text-sm" onsubmit="submitPilot(event)">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">대상 IP</label>
+          <select id="pIpId" class="w-full border border-slate-300 rounded-lg px-3 py-2"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">캠페인명</label>
+          <input id="pName" required placeholder="예: 최고심 합격 부적 마카롱 한정 기획전" class="w-full border border-slate-300 rounded-lg px-3 py-2" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">식품 카테고리</label>
+            <select id="pCat" class="w-full border border-slate-300 rounded-lg px-3 py-2">
+              <option>디저트/베이커리</option>
+              <option>간편식/스낵</option>
+              <option>음료/티·커피</option>
+              <option>건강기능/선물세트</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">목표 GMV (원)</label>
+            <input id="pTarget" type="number" value="70000000" min="1000000" step="5000000" class="w-full border border-slate-300 rounded-lg px-3 py-2" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">차기 액션 / 가설</label>
+          <input id="pAction" placeholder="예: MOQ 2,000개 테스트 후 선물비중 70% 이상 시 정규화" class="w-full border border-slate-300 rounded-lg px-3 py-2" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closePilotModal()" class="px-4 py-2 rounded-lg border border-slate-200 text-slate-600 font-semibold">취소</button>
+          <button type="submit" class="px-4 py-2 rounded-lg bg-slate-900 text-amber-300 font-bold">등록하기</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const RAW = {"ip_master": [{"ip_id": "IP001", "ip_name": "망그러진 곰", "category": "이모티콘/캐릭터", "target_demo": "2030 여성(74%)", "awareness_index": 88, "buzz_score": 94, "search_vol_30d": 425000, "sns_mentions_30d": 38400, "community_sentiment": 0.91, "top_keywords": "키링, 띠부실, 뚱카롱, 귀여움, 선물추천", "md_insight": "2030 여성층 팬덤 결집도 최상위. 디저트·패키지 굿즈 결합 시 자발적 바이럴 극대화", "status": "ACTIVE"}, {"ip_id": "IP002", "ip_name": "최고심", "category": "일러스트/캐릭터", "target_demo": "20대 여성(78%)", "awareness_index": 82, "buzz_score": 86, "search_vol_30d": 312000, "sns_mentions_30d": 29500, "community_sentiment": 0.89, "top_keywords": "부적카드, 응원문구, 시험합격, 생일선물", "md_insight": "응원·위로 메시지 특성상 카카오톡 선물하기 '가벼운 응원 선물' 맥락과 완벽 부합", "status": "ACTIVE"}, {"ip_id": "IP003", "ip_name": "잔망루피", "category": "애니/캐릭터", "target_demo": "2030 남녀(65:35)", "awareness_index": 96, "buzz_score": 85, "search_vol_30d": 398000, "sns_mentions_30d": 31200, "community_sentiment": 0.78, "top_keywords": "짤, 직장인, 킹받네, 굿즈과다, 피로감", "md_insight": "대중 인지도 최상이나 다수 브랜드 협업으로 희소성 다소 하락. 차별화 한정판 필수", "status": "ACTIVE"}, {"ip_id": "IP004", "ip_name": "춘식이", "category": "플랫폼 캐릭터", "target_demo": "전연령/2030(60%)", "awareness_index": 95, "buzz_score": 81, "search_vol_30d": 354000, "sns_mentions_30d": 27800, "community_sentiment": 0.86, "top_keywords": "고구마, 카카오프렌즈, 무난함, 집들이", "md_insight": "카카오 선물하기 내 신뢰도·전환 안정성 1위. 고구마·구황작물 식품 연계성 탁월", "status": "ACTIVE"}, {"ip_id": "IP005", "ip_name": "산리오(시나모롤·쿠로미)", "category": "글로벌 캐릭터", "target_demo": "20대 여성(82%)", "awareness_index": 94, "buzz_score": 92, "search_vol_30d": 510000, "sns_mentions_30d": 46200, "community_sentiment": 0.88, "top_keywords": "산리오덕후, 파스텔, 틴케이스, 한정판", "md_insight": "초강력 굿즈 구매력. 본품 식품보다 '틴케이스/키링 증정품' 목적의 구매 비중 높음", "status": "ACTIVE"}, {"ip_id": "IP006", "ip_name": "좀비딸", "category": "웹툰/K-콘텐츠", "target_demo": "2030 남녀(52:48)", "awareness_index": 74, "buzz_score": 89, "search_vol_30d": 286000, "sns_mentions_30d": 24100, "community_sentiment": 0.85, "top_keywords": "애용이, 간편식, 영화화, 덕후저격", "md_insight": "화제성 급상승 구간. 편의점 간편식 콜라보 성공 레퍼런스 보유, 스낵/HMR 적합", "status": "ACTIVE"}, {"ip_id": "IP007", "ip_name": "마루는 강쥐", "category": "웹툰/캐릭터", "target_demo": "20대 여성(79%)", "awareness_index": 79, "buzz_score": 91, "search_vol_30d": 342000, "sns_mentions_30d": 33600, "community_sentiment": 0.93, "top_keywords": "마루, 댕댕이, 팝업스토어, 품절대란", "md_insight": "최근 6주간 검색량 가파른 상승세. MZ세대 팬덤 충성도 및 객단가 지불 의향 최상", "status": "ACTIVE"}, {"ip_id": "IP008", "ip_name": "짱구는 못말려", "category": "클래식 애니", "target_demo": "2030 남녀(55:45)", "awareness_index": 97, "buzz_score": 79, "search_vol_30d": 445000, "sns_mentions_30d": 28900, "community_sentiment": 0.84, "top_keywords": "초코비, 액션가면, 추억, 가성비선물", "md_insight": "초코비 등 식품 자체의 세계관 연결성이 강력. 호불호 없는 대중적 선물 수요", "status": "ACTIVE"}, {"ip_id": "IP009", "ip_name": "포켓몬", "category": "글로벌 게임/애니", "target_demo": "2030 남성/키덜트", "awareness_index": 98, "buzz_score": 84, "search_vol_30d": 530000, "sns_mentions_30d": 41500, "community_sentiment": 0.82, "top_keywords": "띠부실, 피카츄, 수집욕구, 재구매", "md_insight": "수집형 랜덤 굿즈(띠부실/피규어) 탑재 시 재구매율 압도적. 로열티 비용 관리 관건", "status": "ACTIVE"}, {"ip_id": "IP010", "ip_name": "몰티즈 앤 리트리버", "category": "이모티콘/캐릭터", "target_demo": "2030 커플(70%)", "awareness_index": 68, "buzz_score": 76, "search_vol_30d": 198000, "sns_mentions_30d": 18400, "community_sentiment": 0.92, "top_keywords": "커플선물, 댕댕이, 100일, 머그컵", "md_insight": "대중 인지도는 중위권이나 연인·친구 간 선물 목적 구매전환율이 매우 높은 알짜 IP", "status": "ACTIVE"}, {"ip_id": "IP011", "ip_name": "오둥이", "category": "이모티콘/캐릭터", "target_demo": "2030 직장인(68%)", "awareness_index": 65, "buzz_score": 73, "search_vol_30d": 174000, "sns_mentions_30d": 15900, "community_sentiment": 0.9, "top_keywords": "오리, 힐링, 회사원, 커피선물", "md_insight": "니치 팬덤 중심의 높은 구매 전환력. 저비용 소규모 파일럿 테스트 최적 후보", "status": "ACTIVE"}, {"ip_id": "IP012", "ip_name": "밈(Meme) 급상승 챌린지IP", "category": "트렌드/SNS 밈", "target_demo": "1020 전반", "awareness_index": 91, "buzz_score": 95, "search_vol_30d": 490000, "sns_mentions_30d": 52000, "community_sentiment": 0.69, "top_keywords": "바이럴, 쇼츠, 반짝인기, 유행", "md_insight": "SNS 언급량·화제성은 최고 수준이나 상품 소장가치 및 실제 구매 전환율은 낮은 거품형", "status": "WATCH"}], "weekly_demand_trend": [{"trend_id": "TRD001", "ip_id": "IP001", "week_num": 1, "week_label": "W-5 (10월 4주)", "search_index": 68, "sns_mentions": 5100}, {"trend_id": "TRD002", "ip_id": "IP001", "week_num": 2, "week_label": "W-4 (11월 1주)", "search_index": 72, "sns_mentions": 5600}, {"trend_id": "TRD003", "ip_id": "IP001", "week_num": 3, "week_label": "W-3 (11월 2주)", "search_index": 77, "sns_mentions": 6100}, {"trend_id": "TRD004", "ip_id": "IP001", "week_num": 4, "week_label": "W-2 (11월 3주)", "search_index": 84, "sns_mentions": 6800}, {"trend_id": "TRD005", "ip_id": "IP001", "week_num": 5, "week_label": "W-1 (11월 4주)", "search_index": 90, "sns_mentions": 7200}, {"trend_id": "TRD006", "ip_id": "IP001", "week_num": 6, "week_label": "W0 (12월 1주)", "search_index": 96, "sns_mentions": 7600}, {"trend_id": "TRD007", "ip_id": "IP002", "week_num": 1, "week_label": "W-5 (10월 4주)", "search_index": 74, "sns_mentions": 4300}, {"trend_id": "TRD008", "ip_id": "IP002", "week_num": 2, "week_label": "W-4 (11월 1주)", "search_index": 75, "sns_mentions": 4500}, {"trend_id": "TRD009", "ip_id": "IP002", "week_num": 3, "week_label": "W-3 (11월 2주)", "search_index": 79, "sns_mentions": 4800}, {"trend_id": "TRD010", "ip_id": "IP002", "week_num": 4, "week_label": "W-2 (11월 3주)", "search_index": 81, "sns_mentions": 5000}, {"trend_id": "TRD011", "ip_id": "IP002", "week_num": 5, "week_label": "W-1 (11월 4주)", "search_index": 84, "sns_mentions": 5300}, {"trend_id": "TRD012", "ip_id": "IP002", "week_num": 6, "week_label": "W0 (12월 1주)", "search_index": 88, "sns_mentions": 5600}, {"trend_id": "TRD013", "ip_id": "IP003", "week_num": 1, "week_label": "W-5 (10월 4주)", "search_index": 92, "sns_mentions": 5800}, {"trend_id": "TRD014", "ip_id": "IP003", "week_num": 2, "week_label": "W-4 (11월 1주)", "search_index": 90, "sns_mentions": 5600}, {"trend_id": "TRD015", "ip_id": "IP003", "week_num": 3, "week_label": "W-3 (11월 2주)", "search_index": 88, "sns_mentions": 5300}, {"trend_id": "TRD016", "ip_id": "IP003", "week_num": 4, "week_label": "W-2 (11월 3주)", "search_index": 86, "sns_mentions": 5000}, {"trend_id": "TRD017", "ip_id": "IP003", "week_num": 5, "week_label": "W-1 (11월 4주)", "search_index": 84, "sns_mentions": 4800}, {"trend_id": "TRD018", "ip_id": "IP003", "week_num": 6, "week_label": "W0 (12월 1주)", "search_index": 82, "sns_mentions": 4700}, {"trend_id": "TRD019", "ip_id": "IP004", "week_num": 1, "week_label": "W-5 (10월 4주)", "search_index": 79, "sns_mentions": 4400}, {"trend_id": "TRD020", "ip_id": "IP004", "week_num": 2, "week_label": "W-4 (11월 1주)", "search_index": 80, "sns_mentions": 4500}, {"trend_id": "TRD021", "ip_id": "IP004", "week_num": 3, "week_label": "W-3 (11월 2주)", "search_index": 81, "sns_mentions": 4600}, {"trend_id": "TRD022", "ip_id": "IP004", "week_num": 4, "week_label": "W-2 (11월 3주)", "search_index": 82, "sns_mentions": 4700}, {"trend_id": "TRD023", "ip_id": "IP004", "week_num": 5, "week_label": "W-1 (11월 4주)", "search_index": 83, "sns_mentions": 4750}, {"trend_id": "TRD024", "ip_id": "IP004", "week_num": 6, "week_label": "W0 (12월 1주)", "search_index": 84, "sns_mentions": 4850}, {"trend_id": "TRD025", "ip_id": "IP005", "week_num": 1, "week_label": "W-5 (10월 4주)", "search_index": 85, "sns_mentions": 7100}, {"trend_id": "TRD026", "ip_id": "IP005", "week_num": 2, "week_label": "W-4 (11월 1주)", "search_index": 87, "sns_mentions": 7400}, {"trend_id": "TRD027", "ip_id": "IP005", "week_num": 3, "week_label": "W-3 (11월 2주)", "search_index": 88, "sns_mentions": 7600}, {"trend_id": "TRD028", "ip_id": "IP005", "week_num": 4, "week_label": "W-2 (11월 3주)", "search_index": 91, "sns_mentions": 7900}, {"trend_id": "TRD029", "ip_id": "IP005", "week_num": 5, "week_label": "W-1 (11월 4주)", "search_index": 93, "sns_mentions": 8000}, {"trend_id": "TRD030", "ip_id": "IP005", "week_num": 6, "week_label": "W0 (12월 1주)", "search_index": 95, "sns_mentions": 8200}, {"trend_id": "TRD031", "ip_id": "IP006", "week_num": 1, "week_label": "W-5 (10월 4주)", "search_index": 48, "sns_mentions": 2100}, {"trend_id": "TRD032", "ip_id": "IP006", "week_num": 2, "week_label": "W-4 (11월 1주)", "search_index": 55, "sns_mentions": 2800}, {"trend_id": "TRD033", "ip_id": "IP006", "week_num": 3, "week_label": "W-3 (11월 2주)", "search_index": 63, "sns_mentions": 3500}, {"trend_id": "TRD034", "ip_id": "IP006", "week_num": 4, "week_label": "W-2 (11월 3주)", "search_index": 72, "sns_mentions": 4400}, {"trend_id": "TRD035", "ip_id": "IP006", "week_num": 5, "week_label": "W-1 (11월 4주)", "search_index": 83, "sns_mentions": 5300}, {"trend_id": "TRD036", "ip_id": "IP006", "week_num": 6, "week_label": "W0 (12월 1주)", "search_index": 92, "sns_mentions": 6000}, {"trend_id": "TRD037", "ip_id": "IP007", "week_num": 1, "week_label": "W-5 (10월 4주)", "search_index": 54, "sns_mentions": 3400}, {"trend_id": "TRD038", "ip_id": "IP007", "week_num": 2, "week_label": "W-4 (11월 1주)", "search_index": 61, "sns_mentions": 4200}, {"trend_id": "TRD039", "ip_id": "IP007", "week_num": 3, "week_label": "W-3 (11월 2주)", "search_index": 69, "sns_mentions": 5100}, {"trend_id": "TRD040", "ip_id": "IP007", "week_num": 4, "week_label": "W-2 (11월 3주)", "search_index": 78, "sns_mentions": 6200}, {"trend_id": "TRD041", "ip_id": "IP007", "week_num": 5, "week_label": "W-1 (11월 4주)", "search_index": 87, "sns_mentions": 7100}, {"trend_id": "TRD042", "ip_id": "IP007", "week_num": 6, "week_label": "W0 (12월 1주)", "search_index": 95, "sns_mentions": 7600}, {"trend_id": "TRD043", "ip_id": "IP008", "week_num": 1, "week_label": "W-5 (10월 4주)", "search_index": 78, "sns_mentions": 4700}, {"trend_id": "TRD044", "ip_id": "IP008", "week_num": 2, "week_label": "W-4 (11월 1주)", "search_index": 79, "sns_mentions": 4800}, {"trend_id": "TRD045", "ip_id": "IP008", "week_num": 3, "week_label": "W-3 (11월 2주)", "search_index": 77, "sns_mentions": 4750}, {"trend_id": "TRD046", "ip_id": "IP008", "week_num": 4, "week_label": "W-2 (11월 3주)", "search_index": 80, "sns_mentions": 4850}, {"trend_id": "TRD047", "ip_id": "IP008", "week_num": 5, "week_label": "W-1 (11월 4주)", "search_index": 81, "sns_mentions": 4900}, {"trend_id": "TRD048", "ip_id": "IP008", "week_num": 6, "week_label": "W0 (12월 1주)", "search_index": 80, "sns_mentions": 4900}, {"trend_id": "TRD049", "ip_id": "IP009", "week_num": 1, "week_label": "W-5 (10월 4주)", "search_index": 83, "sns_mentions": 6700}, {"trend_id": "TRD050", "ip_id": "IP009", "week_num": 2, "week_label": "W-4 (11월 1주)", "search_index": 84, "sns_mentions": 6800}, {"trend_id": "TRD051", "ip_id": "IP009", "week_num": 3, "week_label": "W-3 (11월 2주)", "search_index": 86, "sns_mentions": 7000}, {"trend_id": "TRD052", "ip_id": "IP009", "week_num": 4, "week_label": "W-2 (11월 3주)", "search_index": 85, "sns_mentions": 6900}, {"trend_id": "TRD053", "ip_id": "IP009", "week_num": 5, "week_label": "W-1 (11월 4주)", "search_index": 87, "sns_mentions": 7000}, {"trend_id": "TRD054", "ip_id": "IP009", "week_num": 6, "week_label": "W0 (12월 1주)", "search_index": 88, "sns_mentions": 7100}, {"trend_id": "TRD055", "ip_id": "IP010", "week_num": 1, "week_label": "W-5 (10월 4주)", "search_index": 58, "sns_mentions": 2600}, {"trend_id": "TRD056", "ip_id": "IP010", "week_num": 2, "week_label": "W-4 (11월 1주)", "search_index": 61, "sns_mentions": 2800}, {"trend_id": "TRD057", "ip_id": "IP010", "week_num": 3, "week_label": "W-3 (11월 2주)", "search_index": 64, "sns_mentions": 3000}, {"trend_id": "TRD058", "ip_id": "IP010", "week_num": 4, "week_label": "W-2 (11월 3주)", "search_index": 68, "sns_mentions": 3200}, {"trend_id": "TRD059", "ip_id": "IP010", "week_num": 5, "week_label": "W-1 (11월 4주)", "search_index": 71, "sns_mentions": 3300}, {"trend_id": "TRD060", "ip_id": "IP010", "week_num": 6, "week_label": "W0 (12월 1주)", "search_index": 75, "sns_mentions": 3500}, {"trend_id": "TRD061", "ip_id": "IP011", "week_num": 1, "week_label": "W-5 (10월 4주)", "search_index": 52, "sns_mentions": 2200}, {"trend_id": "TRD062", "ip_id": "IP011", "week_num": 2, "week_label": "W-4 (11월 1주)", "search_index": 55, "sns_mentions": 2400}, {"trend_id": "TRD063", "ip_id": "IP011", "week_num": 3, "week_label": "W-3 (11월 2주)", "search_index": 59, "sns_mentions": 2600}, {"trend_id": "TRD064", "ip_id": "IP011", "week_num": 4, "week_label": "W-2 (11월 3주)", "search_index": 62, "sns_mentions": 2800}, {"trend_id": "TRD065", "ip_id": "IP011", "week_num": 5, "week_label": "W-1 (11월 4주)", "search_index": 67, "sns_mentions": 2900}, {"trend_id": "TRD066", "ip_id": "IP011", "week_num": 6, "week_label": "W0 (12월 1주)", "search_index": 71, "sns_mentions": 3000}, {"trend_id": "TRD067", "ip_id": "IP012", "week_num": 1, "week_label": "W-5 (10월 4주)", "search_index": 35, "sns_mentions": 3200}, {"trend_id": "TRD068", "ip_id": "IP012", "week_num": 2, "week_label": "W-4 (11월 1주)", "search_index": 62, "sns_mentions": 8500}, {"trend_id": "TRD069", "ip_id": "IP012", "week_num": 3, "week_label": "W-3 (11월 2주)", "search_index": 95, "sns_mentions": 14500}, {"trend_id": "TRD070", "ip_id": "IP012", "week_num": 4, "week_label": "W-2 (11월 3주)", "search_index": 100, "sns_mentions": 12800}, {"trend_id": "TRD071", "ip_id": "IP012", "week_num": 5, "week_label": "W-1 (11월 4주)", "search_index": 84, "sns_mentions": 7600}, {"trend_id": "TRD072", "ip_id": "IP012", "week_num": 6, "week_label": "W0 (12월 1주)", "search_index": 69, "sns_mentions": 5400}], "food_category_fit": [{"fit_id": "FIT001", "ip_id": "IP001", "food_category": "디저트/베이커리", "brand_affinity": 95, "pkg_goods_ext": 96, "gift_price_fit": 92, "viral_seasonality": 94, "recommended_price_krw": 29900, "collab_concept_idea": "망그러진 곰 틴케이스 버터쿠키 & 랜덤 아크릴 키링 세트"}, {"fit_id": "FIT002", "ip_id": "IP001", "food_category": "간편식/스낵", "brand_affinity": 78, "pkg_goods_ext": 84, "gift_price_fit": 82, "viral_seasonality": 80, "recommended_price_krw": 18900, "collab_concept_idea": "망그러진 곰 띠부실 동봉 미니 스낵 파티팩"}, {"fit_id": "FIT003", "ip_id": "IP001", "food_category": "음료/티·커피", "brand_affinity": 86, "pkg_goods_ext": 90, "gift_price_fit": 88, "viral_seasonality": 85, "recommended_price_krw": 24900, "collab_concept_idea": "망그러진 곰 리유저블 텀블러 + 드립백 커피 기프트"}, {"fit_id": "FIT004", "ip_id": "IP001", "food_category": "건강기능/선물세트", "brand_affinity": 74, "pkg_goods_ext": 82, "gift_price_fit": 79, "viral_seasonality": 72, "recommended_price_krw": 34900, "collab_concept_idea": "망그러진 곰 구미 비타민 & 파우치 응원 세트"}, {"fit_id": "FIT005", "ip_id": "IP002", "food_category": "디저트/베이커리", "brand_affinity": 88, "pkg_goods_ext": 92, "gift_price_fit": 95, "viral_seasonality": 90, "recommended_price_krw": 21900, "collab_concept_idea": "최고심 '합격·행운 부적' 마카롱 & 메시지 카드 세트"}, {"fit_id": "FIT006", "ip_id": "IP002", "food_category": "간편식/스낵", "brand_affinity": 72, "pkg_goods_ext": 78, "gift_price_fit": 80, "viral_seasonality": 75, "recommended_price_krw": 15900, "collab_concept_idea": "최고심 응원 문구 낱개포장 젤리·초콜릿 박스"}, {"fit_id": "FIT007", "ip_id": "IP002", "food_category": "음료/티·커피", "brand_affinity": 85, "pkg_goods_ext": 88, "gift_price_fit": 91, "viral_seasonality": 84, "recommended_price_krw": 22900, "collab_concept_idea": "최고심 블렌딩 티백 10종 + 응원 코스터 기프트"}, {"fit_id": "FIT008", "ip_id": "IP002", "food_category": "건강기능/선물세트", "brand_affinity": 91, "pkg_goods_ext": 89, "gift_price_fit": 93, "viral_seasonality": 88, "recommended_price_krw": 28900, "collab_concept_idea": "최고심 '건강이 최고심' 멀티비타민 이뮨샷 선물세트"}, {"fit_id": "FIT009", "ip_id": "IP003", "food_category": "디저트/베이커리", "brand_affinity": 82, "pkg_goods_ext": 85, "gift_price_fit": 84, "viral_seasonality": 78, "recommended_price_krw": 25900, "collab_concept_idea": "잔망루피 핑크 딸기 롤케이크 + 아크릴 케이크 토퍼"}, {"fit_id": "FIT010", "ip_id": "IP003", "food_category": "간편식/스낵", "brand_affinity": 86, "pkg_goods_ext": 82, "gift_price_fit": 88, "viral_seasonality": 80, "recommended_price_krw": 17900, "collab_concept_idea": "잔망루피 퇴근후 혼술 안주 스낵 6종 번들"}, {"fit_id": "FIT011", "ip_id": "IP003", "food_category": "음료/티·커피", "brand_affinity": 80, "pkg_goods_ext": 84, "gift_price_fit": 82, "viral_seasonality": 76, "recommended_price_krw": 23900, "collab_concept_idea": "잔망루피 직장인 생존 아메리카노 파우치 + 머그"}, {"fit_id": "FIT012", "ip_id": "IP003", "food_category": "건강기능/선물세트", "brand_affinity": 76, "pkg_goods_ext": 75, "gift_price_fit": 78, "viral_seasonality": 70, "recommended_price_krw": 31900, "collab_concept_idea": "잔망루피 숙취해소 젤리 + 피로회복 구미 세트"}, {"fit_id": "FIT013", "ip_id": "IP004", "food_category": "디저트/베이커리", "brand_affinity": 94, "pkg_goods_ext": 92, "gift_price_fit": 94, "viral_seasonality": 88, "recommended_price_krw": 26900, "collab_concept_idea": "춘식이 고구마 휘낭시에 & 틴케이스 선물세트"}, {"fit_id": "FIT014", "ip_id": "IP004", "food_category": "간편식/스낵", "brand_affinity": 91, "pkg_goods_ext": 88, "gift_price_fit": 90, "viral_seasonality": 85, "recommended_price_krw": 19900, "collab_concept_idea": "춘식이 군고구마 말랭이 & 고구마칩 간식박스"}, {"fit_id": "FIT015", "ip_id": "IP004", "food_category": "음료/티·커피", "brand_affinity": 89, "pkg_goods_ext": 91, "gift_price_fit": 90, "viral_seasonality": 84, "recommended_price_krw": 24900, "collab_concept_idea": "춘식이 고구마 라떼 파우더 + 도자기 머그컵 세트"}, {"fit_id": "FIT016", "ip_id": "IP004", "food_category": "건강기능/선물세트", "brand_affinity": 84, "pkg_goods_ext": 83, "gift_price_fit": 87, "viral_seasonality": 80, "recommended_price_krw": 35900, "collab_concept_idea": "춘식이 데일리 유산균 + 전용 필케이스 패키지"}, {"fit_id": "FIT017", "ip_id": "IP005", "food_category": "디저트/베이커리", "brand_affinity": 96, "pkg_goods_ext": 98, "gift_price_fit": 90, "viral_seasonality": 95, "recommended_price_krw": 32900, "collab_concept_idea": "시나모롤·쿠로미 파스텔 틴케이스 쿠키 + 인형키링"}, {"fit_id": "FIT018", "ip_id": "IP005", "food_category": "간편식/스낵", "brand_affinity": 79, "pkg_goods_ext": 86, "gift_price_fit": 80, "viral_seasonality": 82, "recommended_price_krw": 19900, "collab_concept_idea": "산리오 캐릭터즈 랜덤 피규어 스낵 컬렉션"}, {"fit_id": "FIT019", "ip_id": "IP005", "food_category": "음료/티·커피", "brand_affinity": 92, "pkg_goods_ext": 95, "gift_price_fit": 89, "viral_seasonality": 91, "recommended_price_krw": 28900, "collab_concept_idea": "산리오 유리 콜드컵 + 과일 에이드 베이스 세트"}, {"fit_id": "FIT020", "ip_id": "IP005", "food_category": "건강기능/선물세트", "brand_affinity": 77, "pkg_goods_ext": 85, "gift_price_fit": 78, "viral_seasonality": 76, "recommended_price_krw": 36900, "collab_concept_idea": "산리오 콜라겐 젤리 스틱 + 미러 키링 기프트"}, {"fit_id": "FIT021", "ip_id": "IP006", "food_category": "디저트/베이커리", "brand_affinity": 70, "pkg_goods_ext": 78, "gift_price_fit": 76, "viral_seasonality": 82, "recommended_price_krw": 22900, "collab_concept_idea": "애용이 발바닥 모양 슈크림·마들렌 간식 박스"}, {"fit_id": "FIT022", "ip_id": "IP006", "food_category": "간편식/스낵", "brand_affinity": 93, "pkg_goods_ext": 90, "gift_price_fit": 91, "viral_seasonality": 94, "recommended_price_krw": 21900, "collab_concept_idea": "좀비딸 '애용이 픽' K-간편식 밀키트·스낵 5종 한정판"}, {"fit_id": "FIT023", "ip_id": "IP006", "food_category": "음료/티·커피", "brand_affinity": 74, "pkg_goods_ext": 79, "gift_price_fit": 78, "viral_seasonality": 80, "recommended_price_krw": 19900, "collab_concept_idea": "애용이 표정 변화 변온컵 + 제로 탄산음료 패키지"}, {"fit_id": "FIT024", "ip_id": "IP006", "food_category": "건강기능/선물세트", "brand_affinity": 64, "pkg_goods_ext": 68, "gift_price_fit": 70, "viral_seasonality": 68, "recommended_price_krw": 29900, "collab_concept_idea": "좀비딸 생존 에너지바 & 멀티비타민 키트"}, {"fit_id": "FIT025", "ip_id": "IP007", "food_category": "디저트/베이커리", "brand_affinity": 95, "pkg_goods_ext": 96, "gift_price_fit": 93, "viral_seasonality": 96, "recommended_price_krw": 28900, "collab_concept_idea": "마루는 강쥐 멍멍이 쿠키슈 & 봉제 키링 한정판"}, {"fit_id": "FIT026", "ip_id": "IP007", "food_category": "간편식/스낵", "brand_affinity": 85, "pkg_goods_ext": 89, "gift_price_fit": 86, "viral_seasonality": 89, "recommended_price_krw": 19900, "collab_concept_idea": "마루의 고구마·치즈볼 간식 럭키박스 + 스티커팩"}, {"fit_id": "FIT027", "ip_id": "IP007", "food_category": "음료/티·커피", "brand_affinity": 88, "pkg_goods_ext": 92, "gift_price_fit": 87, "viral_seasonality": 90, "recommended_price_krw": 25900, "collab_concept_idea": "마루 얼굴 아이스 트레이 + 콜드브루 원액 세트"}, {"fit_id": "FIT028", "ip_id": "IP007", "food_category": "건강기능/선물세트", "brand_affinity": 75, "pkg_goods_ext": 81, "gift_price_fit": 80, "viral_seasonality": 78, "recommended_price_krw": 32900, "collab_concept_idea": "마루 활력 비타민C 구미 + 틴 파우치 세트"}, {"fit_id": "FIT029", "ip_id": "IP008", "food_category": "디저트/베이커리", "brand_affinity": 87, "pkg_goods_ext": 88, "gift_price_fit": 89, "viral_seasonality": 84, "recommended_price_krw": 24900, "collab_concept_idea": "짱구 초코비 생크림 롤케이크 & 피규어 픽 세트"}, {"fit_id": "FIT030", "ip_id": "IP008", "food_category": "간편식/스낵", "brand_affinity": 95, "pkg_goods_ext": 93, "gift_price_fit": 94, "viral_seasonality": 88, "recommended_price_krw": 20900, "collab_concept_idea": "짱구 초코비·흰둥이 스낵 대용량 선물박스 + 액션가면 키링"}, {"fit_id": "FIT031", "ip_id": "IP008", "food_category": "음료/티·커피", "brand_affinity": 82, "pkg_goods_ext": 86, "gift_price_fit": 84, "viral_seasonality": 80, "recommended_price_krw": 23900, "collab_concept_idea": "짱구 파자마 패턴 머그 + 핫초코·마시멜로 키트"}, {"fit_id": "FIT032", "ip_id": "IP008", "food_category": "건강기능/선물세트", "brand_affinity": 72, "pkg_goods_ext": 76, "gift_price_fit": 77, "viral_seasonality": 72, "recommended_price_krw": 31900, "collab_concept_idea": "짱구 키덜트 면역 젤리 & 도시락통 굿즈 세트"}, {"fit_id": "FIT033", "ip_id": "IP009", "food_category": "디저트/베이커리", "brand_affinity": 90, "pkg_goods_ext": 94, "gift_price_fit": 86, "viral_seasonality": 90, "recommended_price_krw": 29900, "collab_concept_idea": "포켓몬 몬스터볼 케이크팝 + 홀로그램 띠부실 3종"}, {"fit_id": "FIT034", "ip_id": "IP009", "food_category": "간편식/스낵", "brand_affinity": 94, "pkg_goods_ext": 95, "gift_price_fit": 90, "viral_seasonality": 92, "recommended_price_krw": 22900, "collab_concept_idea": "포켓몬 랜덤 피규어 1종 포함 스낵 어드벤트 박스"}, {"fit_id": "FIT035", "ip_id": "IP009", "food_category": "음료/티·커피", "brand_affinity": 83, "pkg_goods_ext": 88, "gift_price_fit": 82, "viral_seasonality": 83, "recommended_price_krw": 27900, "collab_concept_idea": "피카츄 보냉 텀블러 + 에너지 드링크 파우더 세트"}, {"fit_id": "FIT036", "ip_id": "IP009", "food_category": "건강기능/선물세트", "brand_affinity": 78, "pkg_goods_ext": 82, "gift_price_fit": 79, "viral_seasonality": 77, "recommended_price_krw": 37900, "collab_concept_idea": "포켓몬 몬스터볼 비타민 케이스 + 멀티비타민"}, {"fit_id": "FIT037", "ip_id": "IP010", "food_category": "디저트/베이커리", "brand_affinity": 93, "pkg_goods_ext": 94, "gift_price_fit": 94, "viral_seasonality": 87, "recommended_price_krw": 27900, "collab_concept_idea": "몰티즈·리트리버 커플 버터샌드 & 커플 아크릴 코스터"}, {"fit_id": "FIT038", "ip_id": "IP010", "food_category": "간편식/스낵", "brand_affinity": 76, "pkg_goods_ext": 80, "gift_price_fit": 81, "viral_seasonality": 75, "recommended_price_krw": 18900, "collab_concept_idea": "댕댕이 커플 영화관 팝콘·스낵 데이트 키트"}, {"fit_id": "FIT039", "ip_id": "IP010", "food_category": "음료/티·커피", "brand_affinity": 91, "pkg_goods_ext": 93, "gift_price_fit": 92, "viral_seasonality": 86, "recommended_price_krw": 29900, "collab_concept_idea": "몰티즈·리트리버 커플 머그 2P + 스페셜티 드립백"}, {"fit_id": "FIT040", "ip_id": "IP010", "food_category": "건강기능/선물세트", "brand_affinity": 80, "pkg_goods_ext": 82, "gift_price_fit": 84, "viral_seasonality": 78, "recommended_price_krw": 33900, "collab_concept_idea": "커플 데일리 비타민 2인 세트 + 캐릭터 파우치"}, {"fit_id": "FIT041", "ip_id": "IP011", "food_category": "디저트/베이커리", "brand_affinity": 87, "pkg_goods_ext": 89, "gift_price_fit": 91, "viral_seasonality": 82, "recommended_price_krw": 23900, "collab_concept_idea": "오둥이 노란 레몬 마들렌 + 미니 키링 가벼운 선물"}, {"fit_id": "FIT042", "ip_id": "IP011", "food_category": "간편식/스낵", "brand_affinity": 79, "pkg_goods_ext": 82, "gift_price_fit": 85, "viral_seasonality": 77, "recommended_price_krw": 16900, "collab_concept_idea": "오둥이 직장인 책상 간식 5종 미니박스"}, {"fit_id": "FIT043", "ip_id": "IP011", "food_category": "음료/티·커피", "brand_affinity": 92, "pkg_goods_ext": 91, "gift_price_fit": 93, "viral_seasonality": 85, "recommended_price_krw": 22900, "collab_concept_idea": "오둥이 힐링 캐모마일 티 + 실리콘 티인퓨저 세트"}, {"fit_id": "FIT044", "ip_id": "IP011", "food_category": "건강기능/선물세트", "brand_affinity": 85, "pkg_goods_ext": 84, "gift_price_fit": 88, "viral_seasonality": 80, "recommended_price_krw": 28900, "collab_concept_idea": "오둥이 눈건강 루테인·마그네슘 직장인 응원키트"}, {"fit_id": "FIT045", "ip_id": "IP012", "food_category": "디저트/베이커리", "brand_affinity": 58, "pkg_goods_ext": 62, "gift_price_fit": 65, "viral_seasonality": 92, "recommended_price_krw": 21900, "collab_concept_idea": "밈 챌린지 패키지 프린팅 쿠키 (단기 유행 리스크)"}, {"fit_id": "FIT046", "ip_id": "IP012", "food_category": "간편식/스낵", "brand_affinity": 68, "pkg_goods_ext": 65, "gift_price_fit": 72, "viral_seasonality": 94, "recommended_price_krw": 15900, "collab_concept_idea": "챌린지 매운맛 스낵 3종 번들 (재구매 낮음)"}, {"fit_id": "FIT047", "ip_id": "IP012", "food_category": "음료/티·커피", "brand_affinity": 55, "pkg_goods_ext": 60, "gift_price_fit": 64, "viral_seasonality": 88, "recommended_price_krw": 18900, "collab_concept_idea": "바이럴 문구 캔음료 6입팩"}, {"fit_id": "FIT048", "ip_id": "IP012", "food_category": "건강기능/선물세트", "brand_affinity": 45, "pkg_goods_ext": 50, "gift_price_fit": 52, "viral_seasonality": 60, "recommended_price_krw": 29900, "collab_concept_idea": "건강기능 카테고리 부적합 (신뢰도·소장가치 부족)"}], "sales_benchmark": [{"ip_id": "IP001", "awareness_score": 88, "similar_sku_cnt": 18, "avg_ctr": 0.068, "avg_cvr": 0.074, "aov_krw": 31500, "repurchase_rate": 0.34, "gift_share": 0.72}, {"ip_id": "IP002", "awareness_score": 82, "similar_sku_cnt": 14, "avg_ctr": 0.061, "avg_cvr": 0.069, "aov_krw": 24800, "repurchase_rate": 0.31, "gift_share": 0.79}, {"ip_id": "IP003", "awareness_score": 96, "similar_sku_cnt": 35, "avg_ctr": 0.049, "avg_cvr": 0.036, "aov_krw": 23200, "repurchase_rate": 0.18, "gift_share": 0.54}, {"ip_id": "IP004", "awareness_score": 95, "similar_sku_cnt": 29, "avg_ctr": 0.064, "avg_cvr": 0.068, "aov_krw": 28400, "repurchase_rate": 0.36, "gift_share": 0.76}, {"ip_id": "IP005", "awareness_score": 94, "similar_sku_cnt": 24, "avg_ctr": 0.072, "avg_cvr": 0.079, "aov_krw": 34200, "repurchase_rate": 0.38, "gift_share": 0.74}, {"ip_id": "IP006", "awareness_score": 74, "similar_sku_cnt": 7, "avg_ctr": 0.059, "avg_cvr": 0.062, "aov_krw": 23900, "repurchase_rate": 0.27, "gift_share": 0.58}, {"ip_id": "IP007", "awareness_score": 79, "similar_sku_cnt": 11, "avg_ctr": 0.071, "avg_cvr": 0.076, "aov_krw": 30800, "repurchase_rate": 0.35, "gift_share": 0.71}, {"ip_id": "IP008", "awareness_score": 97, "similar_sku_cnt": 26, "avg_ctr": 0.058, "avg_cvr": 0.057, "aov_krw": 24500, "repurchase_rate": 0.29, "gift_share": 0.65}, {"ip_id": "IP009", "awareness_score": 98, "similar_sku_cnt": 22, "avg_ctr": 0.066, "avg_cvr": 0.065, "aov_krw": 29800, "repurchase_rate": 0.42, "gift_share": 0.61}, {"ip_id": "IP010", "awareness_score": 68, "similar_sku_cnt": 8, "avg_ctr": 0.063, "avg_cvr": 0.073, "aov_krw": 29500, "repurchase_rate": 0.32, "gift_share": 0.82}, {"ip_id": "IP011", "awareness_score": 65, "similar_sku_cnt": 6, "avg_ctr": 0.058, "avg_cvr": 0.067, "aov_krw": 24200, "repurchase_rate": 0.3, "gift_share": 0.77}, {"ip_id": "IP012", "awareness_score": 91, "similar_sku_cnt": 9, "avg_ctr": 0.075, "avg_cvr": 0.024, "aov_krw": 17800, "repurchase_rate": 0.11, "gift_share": 0.38}], "pilot_campaigns": [{"pilot_id": "PL-2026-01", "ip_id": "IP001", "campaign_name": "망그러진 곰 틴케이스 버터쿠키 한정 기획전", "food_category": "디저트/베이커리", "status": "종료-확대검토", "start_date": "2026-09-10", "end_date": "2026-09-24", "target_gmv_krw": 120000000, "impressions": 620000, "clicks": 44640, "orders": 4520, "actual_gmv_krw": 139800000, "next_action": "정규 입점 전환 및 추석/연말 선물세트 라인업 확대"}, {"pilot_id": "PL-2026-02", "ip_id": "IP007", "campaign_name": "마루는 강쥐 멍멍이 쿠키슈 + 키링 1차 드롭", "food_category": "디저트/베이커리", "status": "진행중", "start_date": "2026-11-20", "end_date": "2026-12-10", "target_gmv_krw": 100000000, "impressions": 480000, "clicks": 35040, "orders": 2950, "actual_gmv_krw": 88205000, "next_action": "2주차 완판 예상, 2차 리오더 물량 3,000개 긴급 협의"}, {"pilot_id": "PL-2026-03", "ip_id": "IP010", "campaign_name": "몰티즈·리트리버 커플 머그+드립백 빼빼로데이 테스트", "food_category": "음료/티·커피", "status": "종료-확대검토", "start_date": "2026-11-01", "end_date": "2026-11-12", "target_gmv_krw": 65000000, "impressions": 295000, "clicks": 19470, "orders": 2540, "actual_gmv_krw": 76200000, "next_action": "높은 선물비중(82%) 검증 완료 → 발렌타인데이 대형 기획전 편성"}, {"pilot_id": "PL-2026-04", "ip_id": "IP006", "campaign_name": "좀비딸 애용이 K-간편식 스낵박스 파일럿", "food_category": "간편식/스낵", "status": "진행중", "start_date": "2026-11-25", "end_date": "2026-12-15", "target_gmv_krw": 80000000, "impressions": 390000, "clicks": 23790, "orders": 1820, "actual_gmv_krw": 41860000, "next_action": "초반 CTR 양호, 상세페이지 내 굿즈(스티커) 강조 배너 A/B 테스트"}, {"pilot_id": "PL-2026-05", "ip_id": "IP012", "campaign_name": "SNS 바이럴 챌린지 스낵 3종 플래시 세일", "food_category": "간편식/스낵", "status": "종료-보류", "start_date": "2026-10-05", "end_date": "2026-10-18", "target_gmv_krw": 90000000, "impressions": 710000, "clicks": 53250, "orders": 1280, "actual_gmv_krw": 22400000, "next_action": "클릭 대비 구매전환율 2.4% 저조(화제성 거품 확인) → 추가 협업 보류"}, {"pilot_id": "PL-2026-06", "ip_id": "IP011", "campaign_name": "오둥이 직장인 힐링 티·인퓨저 소규모 테스트", "food_category": "음료/티·커피", "status": "기획중", "start_date": "2026-12-15", "end_date": "2026-12-31", "target_gmv_krw": 50000000, "impressions": 0, "clicks": 0, "orders": 0, "actual_gmv_krw": 0, "next_action": "MOQ 1,500개 협의 완료, 연말 감사 선물 탭 메인 배너 세팅 예정"}]};
+
+    // --- Analytics Engine (1:1 Mirror of backend/app/services/analytics_engine.py & Excel) ---
+    const maxSearch = Math.max(...RAW.ip_master.map(r => r.search_vol_30d));
+    const maxSns = Math.max(...RAW.ip_master.map(r => r.sns_mentions_30d));
+
+    const IPS = RAW.ip_master.map(r => {
+      const score = +(
+        r.buzz_score * 0.35 +
+        (r.search_vol_30d / maxSearch) * 100 * 0.25 +
+        (r.sns_mentions_30d / maxSns) * 100 * 0.20 +
+        r.community_sentiment * 100 * 0.20
+      ).toFixed(1);
+      return { ...r, demand_composite_score: score };
+    }).sort((a, b) => b.demand_composite_score - a.demand_composite_score);
+
+    const IP_MAP = Object.fromEntries(IPS.map(r => [r.ip_id, r]));
+
+    const FITS = RAW.food_category_fit.map(r => {
+      const s = +(r.brand_affinity * 0.30 + r.pkg_goods_ext * 0.30 + r.gift_price_fit * 0.25 + r.viral_seasonality * 0.15).toFixed(1);
+      const grade = s >= 90 ? 'S (최적)' : s >= 80 ? 'A (우수)' : s >= 70 ? 'B (보통)' : 'C (부적합)';
+      return { ...r, weighted_fit_score: s, fit_grade: grade };
+    });
+
+    const BENCHMARKS = RAW.sales_benchmark.map(r => {
+      const rawP = (r.avg_cvr / 0.08) * 40 + (r.aov_krw / 35000) * 20 + (r.repurchase_rate / 0.45) * 20 + (r.gift_share / 0.85) * 20;
+      const pIdx = +Math.min(100, rawP).toFixed(1);
+      const hx = r.awareness_score >= 80, hy = pIdx >= 70;
+      const q = hx && hy ? '핵심 투자 (Star)' : !hx && hy ? '숨은 알짜 (Hidden Gem)' : hx && !hy ? '화제성 거품 (Buzz Bubble)' : '관망 (Watch)';
+      return { ...r, ip_name: IP_MAP[r.ip_id].ip_name, purchase_power_idx: pIdx, quadrant_class: q };
+    });
+    const BENCH_MAP = Object.fromEntries(BENCHMARKS.map(r => [r.ip_id, r]));
+
+    let PILOTS = RAW.pilot_campaigns.map(r => enrichPilot(r));
+    function enrichPilot(r) {
+      const ctr = r.impressions > 0 ? r.clicks / r.impressions : 0;
+      const cvr = r.clicks > 0 ? r.orders / r.clicks : 0;
+      const achv = r.target_gmv_krw > 0 ? r.actual_gmv_krw / r.target_gmv_krw : 0;
+      let dec = '협업 보류(Drop)';
+      if (r.status === '기획중') dec = '대기';
+      else if (achv >= 1.0 && cvr >= 0.05) dec = '정규 확대(Scale-Up)';
+      else if (achv >= 0.7) dec = '최적화 유지(Iterate)';
+      return { ...r, ip_name: IP_MAP[r.ip_id]?.ip_name || r.ip_id, actual_ctr: ctr, actual_cvr: cvr, achievement_rate: achv, auto_decision: dec };
+    }
+
+    // State
+    let selectedIpId = 'IP001';
+    let selectedFoodCat = '디저트/베이커리';
+    let selectedPilotStatus = '전체';
+    let trendChartInst = null, radarChartInst = null, quadChartInst = null;
+
+    function fmtNum(n) { return Number(n).toLocaleString('ko-KR'); }
+    function fmtKRW(n) { return n >= 100000000 ? (n / 100000000).toFixed(2) + '억원' : Math.round(n / 10000).toLocaleString() + '만원'; }
+
+    function init() {
+      const sel = document.getElementById('globalIpSelect');
+      const modalSel = document.getElementById('pIpId');
+      IPS.forEach(ip => {
+        sel.add(new Option(`${ip.ip_name} (${ip.ip_id})`, ip.ip_id));
+        modalSel.add(new Option(`${ip.ip_name} (${ip.ip_id})`, ip.ip_id));
+      });
+      sel.value = selectedIpId;
+      sel.addEventListener('change', e => selectIp(e.target.value));
+
+      const catSel = document.getElementById('categoryFilter');
+      catSel.add(new Option('전체 카테고리', 'ALL'));
+      [...new Set(IPS.map(i => i.category))].forEach(c => catSel.add(new Option(c, c)));
+      catSel.addEventListener('change', renderStage1Table);
+
+      renderKpiStrip();
+      renderAll();
+    }
+
+    function selectIp(id) {
+      selectedIpId = id;
+      document.getElementById('globalIpSelect').value = id;
+      renderAll();
+    }
+
+    function switchTab(n) {
+      [1,2,3,4].forEach(i => {
+        document.getElementById(`stage-${i}`).classList.toggle('hidden', i !== n);
+        const btn = document.getElementById(`tab-${i}`);
+        btn.classList.toggle('active', i === n);
+        if (i !== n) btn.classList.add('text-slate-600');
+        else btn.classList.remove('text-slate-600');
+      });
+      if (n === 2) renderStage2();
+      if (n === 3) renderStage3();
+      if (n === 4) renderStage4();
+    }
+
+    function renderKpiStrip() {
+      const stars = BENCHMARKS.filter(b => b.quadrant_class.includes('Star') || b.quadrant_class.includes('Hidden')).length;
+      const bubbles = BENCHMARKS.filter(b => b.quadrant_class.includes('Bubble')).length;
+      const totalGmv = PILOTS.reduce((acc, p) => acc + p.actual_gmv_krw, 0);
+      const cards = [
+        ['분석 대상 IP', `${IPS.length}개`, '2030 타깃 캐릭터·콘텐츠'],
+        ['핵심 투자 + 숨은 알짜', `${stars}개`, '실제 구매전환력 70점↑'],
+        ['화제성 거품 주의', `${bubbles}개`, '고인지도·저전환 리스크'],
+        ['파일럿 누적 거래액', fmtKRW(totalGmv), `총 ${PILOTS.length}건 캠페인 트래킹`],
+      ];
+      document.getElementById('kpiStrip').innerHTML = cards.map(([t,v,s]) => `
+        <div class="card p-4">
+          <div class="text-xs font-semibold text-slate-500">${t}</div>
+          <div class="text-2xl font-black text-slate-900 mt-1">${v}</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">${s}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderAll() {
+      renderStage1Table();
+      renderStage1Detail();
+      renderStage2();
+      renderStage3();
+      renderStage4();
+    }
+
+    function renderStage1Table() {
+      const f = document.getElementById('categoryFilter').value;
+      const list = f === 'ALL' ? IPS : IPS.filter(i => i.category === f);
+      document.getElementById('ipTableBody').innerHTML = list.map(ip => `
+        <tr onclick="selectIp('${ip.ip_id}')" class="cursor-pointer transition ${ip.ip_id === selectedIpId ? 'bg-amber-50 font-semibold' : 'hover:bg-slate-50'}">
+          <td class="py-2.5 pr-2 font-bold text-slate-900">${ip.ip_name}</td>
+          <td class="py-2.5 px-2 text-xs text-slate-500">${ip.category}</td>
+          <td class="py-2.5 px-2 text-right font-mono text-xs">${fmtNum(ip.search_vol_30d)}</td>
+          <td class="py-2.5 px-2 text-right font-mono text-xs">${(ip.community_sentiment * 100).toFixed(0)}%</td>
+          <td class="py-2.5 pl-2 text-right"><span class="px-2 py-0.5 rounded-md bg-slate-900 text-amber-300 font-bold text-xs">${ip.demand_composite_score}</span></td>
+        </tr>
+      `).join('');
+    }
+
+    function renderStage1Detail() {
+      const ip = IP_MAP[selectedIpId];
+      const rows = RAW.weekly_demand_trend.filter(t => t.ip_id === selectedIpId).sort((a,b) => a.week_num - b.week_num);
+      const last = rows[rows.length - 1], prev = rows[rows.length - 2];
+      const wow = ((last.search_index - prev.search_index) / prev.search_index * 100).toFixed(1);
+      const badge = document.getElementById('momentumBadge');
+      badge.textContent = `전주 대비 ${wow >= 0 ? '+' : ''}${wow}%`;
+      badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full ' + (wow >= 8 ? 'bg-emerald-100 text-emerald-800' : wow <= -5 ? 'bg-rose-100 text-rose-800' : 'bg-slate-100 text-slate-700');
+
+      document.getElementById('trendChartTitle').textContent = `${ip.ip_name} 최근 6주 검색지수 추이`;
+      document.getElementById('mdInsightText').textContent = ip.md_insight;
+      document.getElementById('keywordChips').innerHTML = ip.top_keywords.split(',').map(k => `<span class="text-xs px-2.5 py-1 rounded-full bg-white border border-amber-200 text-slate-700 font-medium">#${k.trim()}</span>`).join('');
+
+      if (trendChartInst) trendChartInst.destroy();
+      trendChartInst = new Chart(document.getElementById('trendChart'), {
+        type: 'line',
+        data: {
+          labels: rows.map(r => r.week_label.split(' ')[0]),
+          datasets: [{ label: '검색 지수', data: rows.map(r => r.search_index), borderColor: '#0F172A', backgroundColor: 'rgba(254, 229, 0, 0.25)', fill: true, tension: 0.35, pointRadius: 4, pointBackgroundColor: '#D97706' }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { min: 20, max: 105 } } }
+      });
+    }
+
+    function renderStage2() {
+      const cats = ['디저트/베이커리', '간편식/스낵', '음료/티·커피', '건강기능/선물세트'];
+      document.getElementById('foodCatButtons').innerHTML = cats.map(c => `
+        <button onclick="selectedFoodCat='${c}';renderStage2()" class="px-4 py-2 rounded-xl text-sm font-bold border transition ${c === selectedFoodCat ? 'bg-amber-400 border-amber-500 text-slate-900' : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'}">${c}</button>
+      `).join('');
+
+      const fit = FITS.find(f => f.ip_id === selectedIpId && f.food_category === selectedFoodCat);
+      const allForIp = FITS.filter(f => f.ip_id === selectedIpId);
+
+      if (radarChartInst) radarChartInst.destroy();
+      radarChartInst = new Chart(document.getElementById('fitRadarChart'), {
+        type: 'radar',
+        data: {
+          labels: ['세계관 어울림', '패키지/굿즈 확장', '선물 가격대 적합', '바이럴/시즌성'],
+          datasets: [{ label: IP_MAP[selectedIpId].ip_name, data: [fit.brand_affinity, fit.pkg_goods_ext, fit.gift_price_fit, fit.viral_seasonality], backgroundColor: 'rgba(217, 119, 6, 0.2)', borderColor: '#D97706', pointBackgroundColor: '#0F172A', borderWidth: 2 }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, scales: { r: { min: 0, max: 100, ticks: { stepSize: 25 } } }, plugins: { legend: { display: false } } }
+      });
+
+      document.getElementById('fitConceptCard').innerHTML = `
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-900 text-amber-300">${fit.fit_grade}</span>
+          <span class="text-sm font-bold text-slate-500">권장 판매가 <strong class="text-slate-900">${fmtNum(fit.recommended_price_krw)}원</strong></span>
+        </div>
+        <div class="text-xs text-slate-500 font-semibold">${IP_MAP[selectedIpId].ip_name} × ${fit.food_category}</div>
+        <h3 class="text-xl font-extrabold text-slate-900 mt-1 mb-3">${fit.collab_concept_idea}</h3>
+        <div class="flex items-baseline gap-2">
+          <span class="text-3xl font-black text-amber-600">${fit.weighted_fit_score}</span>
+          <span class="text-xs text-slate-500">/ 100점 (가중 적합도 종합점수)</span>
+        </div>
+      `;
+
+      document.getElementById('fitAllCategories').innerHTML = allForIp.map(item => `
+        <div onclick="selectedFoodCat='${item.food_category}';renderStage2()" class="p-3 rounded-xl border cursor-pointer transition ${item.food_category === selectedFoodCat ? 'border-amber-400 bg-amber-50' : 'border-slate-200 hover:bg-slate-50'}">
+          <div class="flex justify-between items-center">
+            <span class="text-xs font-bold text-slate-700">${item.food_category}</span>
+            <span class="text-sm font-black text-slate-900">${item.weighted_fit_score}점</span>
+          </div>
+          <div class="text-[11px] text-slate-500 mt-1 truncate">${item.collab_concept_idea}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderStage3() {
+      const colorByQ = q => q.includes('Star') ? '#10B981' : q.includes('Hidden') ? '#3B82F6' : q.includes('Bubble') ? '#EF4444' : '#94A3B8';
+      const pts = BENCHMARKS.map(b => ({ x: b.awareness_score, y: b.purchase_power_idx, ip_id: b.ip_id, label: b.ip_name, q: b.quadrant_class }));
+
+      if (quadChartInst) quadChartInst.destroy();
+      quadChartInst = new Chart(document.getElementById('quadrantChart'), {
+        type: 'scatter',
+        data: {
+          datasets: [{
+            data: pts,
+            pointRadius: pts.map(p => p.ip_id === selectedIpId ? 11 : 7),
+            pointBackgroundColor: pts.map(p => colorByQ(p.q)),
+            pointBorderColor: pts.map(p => p.ip_id === selectedIpId ? '#0F172A' : '#FFFFFF'),
+            pointBorderWidth: pts.map(p => p.ip_id === selectedIpId ? 3 : 1.5),
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          onClick: (_, els) => { if (els.length) selectIp(pts[els[0].index].ip_id); },
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { label: ctx => `${ctx.raw.label} | 인지도 ${ctx.raw.x}, 구매력 ${ctx.raw.y} (${ctx.raw.q})` } }
+          },
+          scales: {
+            x: { min: 55, max: 103, title: { display: true, text: '대중 인지도 (기준선 80)' } },
+            y: { min: 25, max: 102, title: { display: true, text: '실제 구매전환력 (기준선 70)' } }
+          }
+        }
+      });
+      renderSimulator();
+    }
+
+    function renderSimulator() {
+      const b = BENCH_MAP[selectedIpId];
+      const imp = Number(document.getElementById('impSlider').value);
+      const ctrB = Number(document.getElementById('ctrBoostSlider').value);
+      const cvrB = Number(document.getElementById('cvrBoostSlider').value);
+
+      document.getElementById('impVal').textContent = fmtNum(imp);
+      document.getElementById('ctrBoostVal').textContent = ctrB.toFixed(2) + 'x';
+      document.getElementById('cvrBoostVal').textContent = cvrB.toFixed(2) + 'x';
+
+      const clicks = Math.round(imp * b.avg_ctr * ctrB);
+      const orders = Math.round(clicks * b.avg_cvr * cvrB);
+      const gmv = Math.round(orders * b.aov_krw);
+
+      document.getElementById('simTitle').textContent = `${b.ip_name} 예상 매출 시뮬레이터`;
+      document.getElementById('simSub').textContent = `사분면 판정: ${b.quadrant_class} · 유사 SKU ${b.similar_sku_cnt}건 기준`;
+      document.getElementById('simClicks').textContent = fmtNum(clicks) + '회';
+      document.getElementById('simOrders').textContent = fmtNum(orders) + '건';
+      document.getElementById('simGmv').textContent = fmtKRW(gmv);
+
+      document.getElementById('benchMetrics').innerHTML = `
+        <div class="p-2 rounded bg-slate-50">기준 CTR: <strong>${(b.avg_ctr*100).toFixed(1)}%</strong></div>
+        <div class="p-2 rounded bg-slate-50">기준 CVR: <strong>${(b.avg_cvr*100).toFixed(1)}%</strong></div>
+        <div class="p-2 rounded bg-slate-50">평균 객단가: <strong>${fmtNum(b.aov_krw)}원</strong></div>
+        <div class="p-2 rounded bg-slate-50">선물 구매 비중: <strong>${(b.gift_share*100).toFixed(0)}%</strong></div>
+      `;
+    }
+
+    function renderStage4() {
+      const statuses = ['전체', '진행중', '기획중', '종료-확대검토', '종료-보류'];
+      document.getElementById('pilotFilterBtns').innerHTML = statuses.map(s => `
+        <button onclick="selectedPilotStatus='${s}';renderStage4()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold border ${s === selectedPilotStatus ? 'bg-slate-900 text-amber-300 border-slate-900' : 'bg-white text-slate-600 border-slate-200'}">${s}</button>
+      `).join('');
+
+      const list = selectedPilotStatus === '전체' ? PILOTS : PILOTS.filter(p => p.status === selectedPilotStatus);
+      document.getElementById('pilotGrid').innerHTML = list.map(p => {
+        const pct = Math.min(100, Math.round(p.achievement_rate * 100));
+        const decColor = p.auto_decision.includes('Scale-Up') ? 'bg-emerald-100 text-emerald-800' : p.auto_decision.includes('Drop') ? 'bg-rose-100 text-rose-800' : 'bg-slate-100 text-slate-700';
+        return `
+          <div class="card p-5 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-[11px] font-mono font-bold text-slate-400">${p.pilot_id}</span>
+                  <span class="text-xs font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-900">${p.ip_name}</span>
+                  <span class="text-xs text-slate-500">${p.food_category}</span>
+                </div>
+                <h3 class="font-bold text-base text-slate-900 mt-1">${p.campaign_name}</h3>
+              </div>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full whitespace-nowrap ${decColor}">${p.auto_decision}</span>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="text-slate-500">목표 대비 달성률 (목표 ${fmtKRW(p.target_gmv_krw)})</span>
+                <strong class="text-slate-900">${Math.round(p.achievement_rate*100)}% (${fmtKRW(p.actual_gmv_krw)})</strong>
+              </div>
+              <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                <div class="h-full bg-amber-400 rounded-full" style="width:${pct}%"></div>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-center text-xs bg-slate-50 p-2.5 rounded-xl">
+              <div><div class="text-slate-400">CTR</div><strong>${(p.actual_ctr*100).toFixed(1)}%</strong></div>
+              <div><div class="text-slate-400">CVR</div><strong>${(p.actual_cvr*100).toFixed(1)}%</strong></div>
+              <div><div class="text-slate-400">주문수</div><strong>${fmtNum(p.orders)}건</strong></div>
+            </div>
+            <p class="text-xs text-slate-600 bg-amber-50/60 p-2.5 rounded-lg border border-amber-100"><strong>Next Action:</strong> ${p.next_action}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openPilotModal() { document.getElementById('pilotModal').classList.remove('hidden'); }
+    function closePilotModal() { document.getElementById('pilotModal').classList.add('hidden'); }
+    function submitPilot(e) {
+      e.preventDefault();
+      const newP = enrichPilot({
+        pilot_id: `PL-2026-0${PILOTS.length + 1}`,
+        ip_id: document.getElementById('pIpId').value,
+        campaign_name: document.getElementById('pName').value,
+        food_category: document.getElementById('pCat').value,
+        status: '기획중',
+        start_date: '2026-12-20',
+        end_date: '2027-01-05',
+        target_gmv_krw: Number(document.getElementById('pTarget').value),
+        impressions: 0, clicks: 0, orders: 0, actual_gmv_krw: 0,
+        next_action: document.getElementById('pAction').value || '초기 물량 협의 및 배너 시안 확정'
+      });
+      PILOTS.unshift(newP);
+      closePilotModal();
+      e.target.reset();
+      renderKpiStrip();
+      renderStage4();
+    }
+
+    init();
+  </script>
+</body>
+</html>

@@ -1,0 +1,578 @@
+[
+  {
+    "trend_id": "TRD001",
+    "ip_id": "IP001",
+    "week_num": 1,
+    "week_label": "W-5 (10월 4주)",
+    "search_index": 68,
+    "sns_mentions": 5100
+  },
+  {
+    "trend_id": "TRD002",
+    "ip_id": "IP001",
+    "week_num": 2,
+    "week_label": "W-4 (11월 1주)",
+    "search_index": 72,
+    "sns_mentions": 5600
+  },
+  {
+    "trend_id": "TRD003",
+    "ip_id": "IP001",
+    "week_num": 3,
+    "week_label": "W-3 (11월 2주)",
+    "search_index": 77,
+    "sns_mentions": 6100
+  },
+  {
+    "trend_id": "TRD004",
+    "ip_id": "IP001",
+    "week_num": 4,
+    "week_label": "W-2 (11월 3주)",
+    "search_index": 84,
+    "sns_mentions": 6800
+  },
+  {
+    "trend_id": "TRD005",
+    "ip_id": "IP001",
+    "week_num": 5,
+    "week_label": "W-1 (11월 4주)",
+    "search_index": 90,
+    "sns_mentions": 7200
+  },
+  {
+    "trend_id": "TRD006",
+    "ip_id": "IP001",
+    "week_num": 6,
+    "week_label": "W0 (12월 1주)",
+    "search_index": 96,
+    "sns_mentions": 7600
+  },
+  {
+    "trend_id": "TRD007",
+    "ip_id": "IP002",
+    "week_num": 1,
+    "week_label": "W-5 (10월 4주)",
+    "search_index": 74,
+    "sns_mentions": 4300
+  },
+  {
+    "trend_id": "TRD008",
+    "ip_id": "IP002",
+    "week_num": 2,
+    "week_label": "W-4 (11월 1주)",
+    "search_index": 75,
+    "sns_mentions": 4500
+  },
+  {
+    "trend_id": "TRD009",
+    "ip_id": "IP002",
+    "week_num": 3,
+    "week_label": "W-3 (11월 2주)",
+    "search_index": 79,
+    "sns_mentions": 4800
+  },
+  {
+    "trend_id": "TRD010",
+    "ip_id": "IP002",
+    "week_num": 4,
+    "week_label": "W-2 (11월 3주)",
+    "search_index": 81,
+    "sns_mentions": 5000
+  },
+  {
+    "trend_id": "TRD011",
+    "ip_id": "IP002",
+    "week_num": 5,
+    "week_label": "W-1 (11월 4주)",
+    "search_index": 84,
+    "sns_mentions": 5300
+  },
+  {
+    "trend_id": "TRD012",
+    "ip_id": "IP002",
+    "week_num": 6,
+    "week_label": "W0 (12월 1주)",
+    "search_index": 88,
+    "sns_mentions": 5600
+  },
+  {
+    "trend_id": "TRD013",
+    "ip_id": "IP003",
+    "week_num": 1,
+    "week_label": "W-5 (10월 4주)",
+    "search_index": 92,
+    "sns_mentions": 5800
+  },
+  {
+    "trend_id": "TRD014",
+    "ip_id": "IP003",
+    "week_num": 2,
+    "week_label": "W-4 (11월 1주)",
+    "search_index": 90,
+    "sns_mentions": 5600
+  },
+  {
+    "trend_id": "TRD015",
+    "ip_id": "IP003",
+    "week_num": 3,
+    "week_label": "W-3 (11월 2주)",
+    "search_index": 88,
+    "sns_mentions": 5300
+  },
+  {
+    "trend_id": "TRD016",
+    "ip_id": "IP003",
+    "week_num": 4,
+    "week_label": "W-2 (11월 3주)",
+    "search_index": 86,
+    "sns_mentions": 5000
+  },
+  {
+    "trend_id": "TRD017",
+    "ip_id": "IP003",
+    "week_num": 5,
+    "week_label": "W-1 (11월 4주)",
+    "search_index": 84,
+    "sns_mentions": 4800
+  },
+  {
+    "trend_id": "TRD018",
+    "ip_id": "IP003",
+    "week_num": 6,
+    "week_label": "W0 (12월 1주)",
+    "search_index": 82,
+    "sns_mentions": 4700
+  },
+  {
+    "trend_id": "TRD019",
+    "ip_id": "IP004",
+    "week_num": 1,
+    "week_label": "W-5 (10월 4주)",
+    "search_index": 79,
+    "sns_mentions": 4400
+  },
+  {
+    "trend_id": "TRD020",
+    "ip_id": "IP004",
+    "week_num": 2,
+    "week_label": "W-4 (11월 1주)",
+    "search_index": 80,
+    "sns_mentions": 4500
+  },
+  {
+    "trend_id": "TRD021",
+    "ip_id": "IP004",
+    "week_num": 3,
+    "week_label": "W-3 (11월 2주)",
+    "search_index": 81,
+    "sns_mentions": 4600
+  },
+  {
+    "trend_id": "TRD022",
+    "ip_id": "IP004",
+    "week_num": 4,
+    "week_label": "W-2 (11월 3주)",
+    "search_index": 82,
+    "sns_mentions": 4700
+  },
+  {
+    "trend_id": "TRD023",
+    "ip_id": "IP004",
+    "week_num": 5,
+    "week_label": "W-1 (11월 4주)",
+    "search_index": 83,
+    "sns_mentions": 4750
+  },
+  {
+    "trend_id": "TRD024",
+    "ip_id": "IP004",
+    "week_num": 6,
+    "week_label": "W0 (12월 1주)",
+    "search_index": 84,
+    "sns_mentions": 4850
+  },
+  {
+    "trend_id": "TRD025",
+    "ip_id": "IP005",
+    "week_num": 1,
+    "week_label": "W-5 (10월 4주)",
+    "search_index": 85,
+    "sns_mentions": 7100
+  },
+  {
+    "trend_id": "TRD026",
+    "ip_id": "IP005",
+    "week_num": 2,
+    "week_label": "W-4 (11월 1주)",
+    "search_index": 87,
+    "sns_mentions": 7400
+  },
+  {
+    "trend_id": "TRD027",
+    "ip_id": "IP005",
+    "week_num": 3,
+    "week_label": "W-3 (11월 2주)",
+    "search_index": 88,
+    "sns_mentions": 7600
+  },
+  {
+    "trend_id": "TRD028",
+    "ip_id": "IP005",
+    "week_num": 4,
+    "week_label": "W-2 (11월 3주)",
+    "search_index": 91,
+    "sns_mentions": 7900
+  },
+  {
+    "trend_id": "TRD029",
+    "ip_id": "IP005",
+    "week_num": 5,
+    "week_label": "W-1 (11월 4주)",
+    "search_index": 93,
+    "sns_mentions": 8000
+  },
+  {
+    "trend_id": "TRD030",
+    "ip_id": "IP005",
+    "week_num": 6,
+    "week_label": "W0 (12월 1주)",
+    "search_index": 95,
+    "sns_mentions": 8200
+  },
+  {
+    "trend_id": "TRD031",
+    "ip_id": "IP006",
+    "week_num": 1,
+    "week_label": "W-5 (10월 4주)",
+    "search_index": 48,
+    "sns_mentions": 2100
+  },
+  {
+    "trend_id": "TRD032",
+    "ip_id": "IP006",
+    "week_num": 2,
+    "week_label": "W-4 (11월 1주)",
+    "search_index": 55,
+    "sns_mentions": 2800
+  },
+  {
+    "trend_id": "TRD033",
+    "ip_id": "IP006",
+    "week_num": 3,
+    "week_label": "W-3 (11월 2주)",
+    "search_index": 63,
+    "sns_mentions": 3500
+  },
+  {
+    "trend_id": "TRD034",
+    "ip_id": "IP006",
+    "week_num": 4,
+    "week_label": "W-2 (11월 3주)",
+    "search_index": 72,
+    "sns_mentions": 4400
+  },
+  {
+    "trend_id": "TRD035",
+    "ip_id": "IP006",
+    "week_num": 5,
+    "week_label": "W-1 (11월 4주)",
+    "search_index": 83,
+    "sns_mentions": 5300
+  },
+  {
+    "trend_id": "TRD036",
+    "ip_id": "IP006",
+    "week_num": 6,
+    "week_label": "W0 (12월 1주)",
+    "search_index": 92,
+    "sns_mentions": 6000
+  },
+  {
+    "trend_id": "TRD037",
+    "ip_id": "IP007",
+    "week_num": 1,
+    "week_label": "W-5 (10월 4주)",
+    "search_index": 54,
+    "sns_mentions": 3400
+  },
+  {
+    "trend_id": "TRD038",
+    "ip_id": "IP007",
+    "week_num": 2,
+    "week_label": "W-4 (11월 1주)",
+    "search_index": 61,
+    "sns_mentions": 4200
+  },
+  {
+    "trend_id": "TRD039",
+    "ip_id": "IP007",
+    "week_num": 3,
+    "week_label": "W-3 (11월 2주)",
+    "search_index": 69,
+    "sns_mentions": 5100
+  },
+  {
+    "trend_id": "TRD040",
+    "ip_id": "IP007",
+    "week_num": 4,
+    "week_label": "W-2 (11월 3주)",
+    "search_index": 78,
+    "sns_mentions": 6200
+  },
+  {
+    "trend_id": "TRD041",
+    "ip_id": "IP007",
+    "week_num": 5,
+    "week_label": "W-1 (11월 4주)",
+    "search_index": 87,
+    "sns_mentions": 7100
+  },
+  {
+    "trend_id": "TRD042",
+    "ip_id": "IP007",
+    "week_num": 6,
+    "week_label": "W0 (12월 1주)",
+    "search_index": 95,
+    "sns_mentions": 7600
+  },
+  {
+    "trend_id": "TRD043",
+    "ip_id": "IP008",
+    "week_num": 1,
+    "week_label": "W-5 (10월 4주)",
+    "search_index": 78,
+    "sns_mentions": 4700
+  },
+  {
+    "trend_id": "TRD044",
+    "ip_id": "IP008",
+    "week_num": 2,
+    "week_label": "W-4 (11월 1주)",
+    "search_index": 79,
+    "sns_mentions": 4800
+  },
+  {
+    "trend_id": "TRD045",
+    "ip_id": "IP008",
+    "week_num": 3,
+    "week_label": "W-3 (11월 2주)",
+    "search_index": 77,
+    "sns_mentions": 4750
+  },
+  {
+    "trend_id": "TRD046",
+    "ip_id": "IP008",
+    "week_num": 4,
+    "week_label": "W-2 (11월 3주)",
+    "search_index": 80,
+    "sns_mentions": 4850
+  },
+  {
+    "trend_id": "TRD047",
+    "ip_id": "IP008",
+    "week_num": 5,
+    "week_label": "W-1 (11월 4주)",
+    "search_index": 81,
+    "sns_mentions": 4900
+  },
+  {
+    "trend_id": "TRD048",
+    "ip_id": "IP008",
+    "week_num": 6,
+    "week_label": "W0 (12월 1주)",
+    "search_index": 80,
+    "sns_mentions": 4900
+  },
+  {
+    "trend_id": "TRD049",
+    "ip_id": "IP009",
+    "week_num": 1,
+    "week_label": "W-5 (10월 4주)",
+    "search_index": 83,
+    "sns_mentions": 6700
+  },
+  {
+    "trend_id": "TRD050",
+    "ip_id": "IP009",
+    "week_num": 2,
+    "week_label": "W-4 (11월 1주)",
+    "search_index": 84,
+    "sns_mentions": 6800
+  },
+  {
+    "trend_id": "TRD051",
+    "ip_id": "IP009",
+    "week_num": 3,
+    "week_label": "W-3 (11월 2주)",
+    "search_index": 86,
+    "sns_mentions": 7000
+  },
+  {
+    "trend_id": "TRD052",
+    "ip_id": "IP009",
+    "week_num": 4,
+    "week_label": "W-2 (11월 3주)",
+    "search_index": 85,
+    "sns_mentions": 6900
+  },
+  {
+    "trend_id": "TRD053",
+    "ip_id": "IP009",
+    "week_num": 5,
+    "week_label": "W-1 (11월 4주)",
+    "search_index": 87,
+    "sns_mentions": 7000
+  },
+  {
+    "trend_id": "TRD054",
+    "ip_id": "IP009",
+    "week_num": 6,
+    "week_label": "W0 (12월 1주)",
+    "search_index": 88,
+    "sns_mentions": 7100
+  },
+  {
+    "trend_id": "TRD055",
+    "ip_id": "IP010",
+    "week_num": 1,
+    "week_label": "W-5 (10월 4주)",
+    "search_index": 58,
+    "sns_mentions": 2600
+  },
+  {
+    "trend_id": "TRD056",
+    "ip_id": "IP010",
+    "week_num": 2,
+    "week_label": "W-4 (11월 1주)",
+    "search_index": 61,
+    "sns_mentions": 2800
+  },
+  {
+    "trend_id": "TRD057",
+    "ip_id": "IP010",
+    "week_num": 3,
+    "week_label": "W-3 (11월 2주)",
+    "search_index": 64,
+    "sns_mentions": 3000
+  },
+  {
+    "trend_id": "TRD058",
+    "ip_id": "IP010",
+    "week_num": 4,
+    "week_label": "W-2 (11월 3주)",
+    "search_index": 68,
+    "sns_mentions": 3200
+  },
+  {
+    "trend_id": "TRD059",
+    "ip_id": "IP010",
+    "week_num": 5,
+    "week_label": "W-1 (11월 4주)",
+    "search_index": 71,
+    "sns_mentions": 3300
+  },
+  {
+    "trend_id": "TRD060",
+    "ip_id": "IP010",
+    "week_num": 6,
+    "week_label": "W0 (12월 1주)",
+    "search_index": 75,
+    "sns_mentions": 3500
+  },
+  {
+    "trend_id": "TRD061",
+    "ip_id": "IP011",
+    "week_num": 1,
+    "week_label": "W-5 (10월 4주)",
+    "search_index": 52,
+    "sns_mentions": 2200
+  },
+  {
+    "trend_id": "TRD062",
+    "ip_id": "IP011",
+    "week_num": 2,
+    "week_label": "W-4 (11월 1주)",
+    "search_index": 55,
+    "sns_mentions": 2400
+  },
+  {
+    "trend_id": "TRD063",
+    "ip_id": "IP011",
+    "week_num": 3,
+    "week_label": "W-3 (11월 2주)",
+    "search_index": 59,
+    "sns_mentions": 2600
+  },
+  {
+    "trend_id": "TRD064",
+    "ip_id": "IP011",
+    "week_num": 4,
+    "week_label": "W-2 (11월 3주)",
+    "search_index": 62,
+    "sns_mentions": 2800
+  },
+  {
+    "trend_id": "TRD065",
+    "ip_id": "IP011",
+    "week_num": 5,
+    "week_label": "W-1 (11월 4주)",
+    "search_index": 67,
+    "sns_mentions": 2900
+  },
+  {
+    "trend_id": "TRD066",
+    "ip_id": "IP011",
+    "week_num": 6,
+    "week_label": "W0 (12월 1주)",
+    "search_index": 71,
+    "sns_mentions": 3000
+  },
+  {
+    "trend_id": "TRD067",
+    "ip_id": "IP012",
+    "week_num": 1,
+    "week_label": "W-5 (10월 4주)",
+    "search_index": 35,
+    "sns_mentions": 3200
+  },
+  {
+    "trend_id": "TRD068",
+    "ip_id": "IP012",
+    "week_num": 2,
+    "week_label": "W-4 (11월 1주)",
+    "search_index": 62,
+    "sns_mentions": 8500
+  },
+  {
+    "trend_id": "TRD069",
+    "ip_id": "IP012",
+    "week_num": 3,
+    "week_label": "W-3 (11월 2주)",
+    "search_index": 95,
+    "sns_mentions": 14500
+  },
+  {
+    "trend_id": "TRD070",
+    "ip_id": "IP012",
+    "week_num": 4,
+    "week_label": "W-2 (11월 3주)",
+    "search_index": 100,
+    "sns_mentions": 12800
+  },
+  {
+    "trend_id": "TRD071",
+    "ip_id": "IP012",
+    "week_num": 5,
+    "week_label": "W-1 (11월 4주)",
+    "search_index": 84,
+    "sns_mentions": 7600
+  },
+  {
+    "trend_id": "TRD072",
+    "ip_id": "IP012",
+    "week_num": 6,
+    "week_label": "W0 (12월 1주)",
+    "search_index": 69,
+    "sns_mentions": 5400
+  }
+]

@@ -1,0 +1,122 @@
+[
+  {
+    "ip_id": "IP001",
+    "awareness_score": 88,
+    "similar_sku_cnt": 18,
+    "avg_ctr": 0.068,
+    "avg_cvr": 0.074,
+    "aov_krw": 31500,
+    "repurchase_rate": 0.34,
+    "gift_share": 0.72
+  },
+  {
+    "ip_id": "IP002",
+    "awareness_score": 82,
+    "similar_sku_cnt": 14,
+    "avg_ctr": 0.061,
+    "avg_cvr": 0.069,
+    "aov_krw": 24800,
+    "repurchase_rate": 0.31,
+    "gift_share": 0.79
+  },
+  {
+    "ip_id": "IP003",
+    "awareness_score": 96,
+    "similar_sku_cnt": 35,
+    "avg_ctr": 0.049,
+    "avg_cvr": 0.036,
+    "aov_krw": 23200,
+    "repurchase_rate": 0.18,
+    "gift_share": 0.54
+  },
+  {
+    "ip_id": "IP004",
+    "awareness_score": 95,
+    "similar_sku_cnt": 29,
+    "avg_ctr": 0.064,
+    "avg_cvr": 0.068,
+    "aov_krw": 28400,
+    "repurchase_rate": 0.36,
+    "gift_share": 0.76
+  },
+  {
+    "ip_id": "IP005",
+    "awareness_score": 94,
+    "similar_sku_cnt": 24,
+    "avg_ctr": 0.072,
+    "avg_cvr": 0.079,
+    "aov_krw": 34200,
+    "repurchase_rate": 0.38,
+    "gift_share": 0.74
+  },
+  {
+    "ip_id": "IP006",
+    "awareness_score": 74,
+    "similar_sku_cnt": 7,
+    "avg_ctr": 0.059,
+    "avg_cvr": 0.062,
+    "aov_krw": 23900,
+    "repurchase_rate": 0.27,
+    "gift_share": 0.58
+  },
+  {
+    "ip_id": "IP007",
+    "awareness_score": 79,
+    "similar_sku_cnt": 11,
+    "avg_ctr": 0.071,
+    "avg_cvr": 0.076,
+    "aov_krw": 30800,
+    "repurchase_rate": 0.35,
+    "gift_share": 0.71
+  },
+  {
+    "ip_id": "IP008",
+    "awareness_score": 97,
+    "similar_sku_cnt": 26,
+    "avg_ctr": 0.058,
+    "avg_cvr": 0.057,
+    "aov_krw": 24500,
+    "repurchase_rate": 0.29,
+    "gift_share": 0.65
+  },
+  {
+    "ip_id": "IP009",
+    "awareness_score": 98,
+    "similar_sku_cnt": 22,
+    "avg_ctr": 0.066,
+    "avg_cvr": 0.065,
+    "aov_krw": 29800,
+    "repurchase_rate": 0.42,
+    "gift_share": 0.61
+  },
+  {
+    "ip_id": "IP010",
+    "awareness_score": 68,
+    "similar_sku_cnt": 8,
+    "avg_ctr": 0.063,
+    "avg_cvr": 0.073,
+    "aov_krw": 29500,
+    "repurchase_rate": 0.32,
+    "gift_share": 0.82
+  },
+  {
+    "ip_id": "IP011",
+    "awareness_score": 65,
+    "similar_sku_cnt": 6,
+    "avg_ctr": 0.058,
+    "avg_cvr": 0.067,
+    "aov_krw": 24200,
+    "repurchase_rate": 0.3,
+    "gift_share": 0.77
+  },
+  {
+    "ip_id": "IP012",
+    "awareness_score": 91,
+    "similar_sku_cnt": 9,
+    "avg_ctr": 0.075,
+    "avg_cvr": 0.024,
+    "aov_krw": 17800,
+    "repurchase_rate": 0.11,
+    "gift_share": 0.38
+  }
+]
